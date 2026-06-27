@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Intel",
+    "logo": "🔵"
+  },
+  {
+    "id": 2,
+    "name": "AMD",
+    "logo": "🔴"
+  },
+  {
+    "id": 3,
+    "name": "NVIDIA",
+    "logo": "🟢"
+  },
+  {
+    "id": 4,
+    "name": "Kingston",
+    "logo": "💎"
+  },
+  {
+    "id": 5,
+    "name": "Corsair",
+    "logo": "🛡️"
+  },
+  {
+    "id": 6,
+    "name": "Samsung",
+    "logo": "📱"
+  },
+  {
+    "id": 7,
+    "name": "Western Digital",
+    "logo": "💿"
+  },
+  {
+    "id": 8,
+    "name": "Seasonic",
+    "logo": "⚡"
+  },
+  {
+    "id": 9,
+    "name": "Fractal Design",
+    "logo": "🏠"
+  },
+  {
+    "id": 10,
+    "name": "Noctua",
+    "logo": "🌀"
+  },
+  {
+    "id": 11,
+    "name": "Logitech",
+    "logo": "🎯"
+  },
+  {
+    "id": 12,
+    "name": "ASUS",
+    "logo": "🖥️"
+  }
+]

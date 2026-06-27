@@ -1,0 +1,289 @@
+[
+  {
+    "id": 1,
+    "name": "Intel Core i9-13900K",
+    "category": 1,
+    "brand": 1,
+    "price": 589,
+    "discount": 10,
+    "stock": 12,
+    "rating": 4.8,
+    "description": "High-performance CPU for gaming and professional work",
+    "specification": {
+      "cores": 24,
+      "threads": 32,
+      "baseClock": "3.0 GHz",
+      "boostClock": "5.8 GHz",
+      "tdp": "253W"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Intel+i9+1",
+      "https://via.placeholder.com/500x500?text=Intel+i9+2",
+      "https://via.placeholder.com/500x500?text=Intel+i9+3"
+    ],
+    "featured": true,
+    "new": false,
+    "bestSeller": true
+  },
+  {
+    "id": 2,
+    "name": "AMD Ryzen 9 7950X",
+    "category": 1,
+    "brand": 2,
+    "price": 549,
+    "discount": 15,
+    "stock": 8,
+    "rating": 4.9,
+    "description": "Powerful processor for content creation and gaming",
+    "specification": {
+      "cores": 16,
+      "threads": 32,
+      "baseClock": "4.5 GHz",
+      "boostClock": "5.7 GHz",
+      "tdp": "162W"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=AMD+9+1",
+      "https://via.placeholder.com/500x500?text=AMD+9+2"
+    ],
+    "featured": true,
+    "new": true,
+    "bestSeller": true
+  },
+  {
+    "id": 3,
+    "name": "NVIDIA RTX 4090",
+    "category": 2,
+    "brand": 3,
+    "price": 1699,
+    "discount": 5,
+    "stock": 5,
+    "rating": 4.9,
+    "description": "Flagship graphics card for ultimate gaming performance",
+    "specification": {
+      "memory": "24GB GDDR6X",
+      "cudaCores": 16384,
+      "boostClock": "2.52 GHz",
+      "tdp": "450W"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=RTX+4090+1",
+      "https://via.placeholder.com/500x500?text=RTX+4090+2",
+      "https://via.placeholder.com/500x500?text=RTX+4090+3"
+    ],
+    "featured": true,
+    "new": false,
+    "bestSeller": true
+  },
+  {
+    "id": 4,
+    "name": "Kingston Fury Beast 32GB",
+    "category": 4,
+    "brand": 4,
+    "price": 89,
+    "discount": 20,
+    "stock": 50,
+    "rating": 4.7,
+    "description": "High-speed DDR5 memory for gaming and productivity",
+    "specification": {
+      "capacity": "32GB",
+      "type": "DDR5",
+      "speed": "6000 MHz",
+      "latency": "CAS 30"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Kingston+RAM+1"
+    ],
+    "featured": false,
+    "new": true,
+    "bestSeller": false
+  },
+  {
+    "id": 5,
+    "name": "Samsung 990 Pro 4TB",
+    "category": 5,
+    "brand": 6,
+    "price": 349,
+    "discount": 12,
+    "stock": 25,
+    "rating": 4.8,
+    "description": "Ultra-fast NVMe SSD for loading and transfers",
+    "specification": {
+      "capacity": "4TB",
+      "interface": "PCIe 4.0",
+      "speed": "7100 MB/s",
+      "formFactor": "M.2 2280"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Samsung+SSD+1",
+      "https://via.placeholder.com/500x500?text=Samsung+SSD+2"
+    ],
+    "featured": true,
+    "new": false,
+    "bestSeller": true
+  },
+  {
+    "id": 6,
+    "name": "Corsair RM1000x 1000W",
+    "category": 6,
+    "brand": 5,
+    "price": 199,
+    "discount": 8,
+    "stock": 30,
+    "rating": 4.9,
+    "description": "Modular power supply for high-end systems",
+    "specification": {
+      "wattage": "1000W",
+      "efficiency": "80+ Gold",
+      "modular": true,
+      "fanless": false
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Corsair+PSU+1"
+    ],
+    "featured": false,
+    "new": false,
+    "bestSeller": true
+  },
+  {
+    "id": 7,
+    "name": "Fractal Design Torrent Case",
+    "category": 7,
+    "brand": 9,
+    "price": 239,
+    "discount": 10,
+    "stock": 15,
+    "rating": 4.6,
+    "description": "Premium ATX case with excellent airflow",
+    "specification": {
+      "formFactor": "ATX",
+      "maxGPU": "420mm",
+      "maxCooler": "180mm",
+      "volume": "42.5L"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Fractal+Case+1",
+      "https://via.placeholder.com/500x500?text=Fractal+Case+2"
+    ],
+    "featured": true,
+    "new": true,
+    "bestSeller": false
+  },
+  {
+    "id": 8,
+    "name": "Noctua NH-D15 Cooler",
+    "category": 8,
+    "brand": 10,
+    "price": 109,
+    "discount": 0,
+    "stock": 40,
+    "rating": 4.8,
+    "description": "High-performance air cooler for Intel and AMD",
+    "specification": {
+      "tdpRating": "250W",
+      "socketSupport": "LGA1700, AM5",
+      "fanSize": "140mm",
+      "noiseLvl": "~21.8 dB"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Noctua+Cooler+1"
+    ],
+    "featured": false,
+    "new": false,
+    "bestSeller": true
+  },
+  {
+    "id": 9,
+    "name": "Logitech G Pro X Superlight",
+    "category": 9,
+    "brand": 11,
+    "price": 149,
+    "discount": 15,
+    "stock": 60,
+    "rating": 4.7,
+    "description": "Professional gaming mouse, super light weight",
+    "specification": {
+      "weight": "63g",
+      "dpi": "25600",
+      "wireless": true,
+      "battery": "70 hours"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Logitech+Mouse+1"
+    ],
+    "featured": false,
+    "new": true,
+    "bestSeller": false
+  },
+  {
+    "id": 10,
+    "name": "ASUS ROG Swift 360Hz Monitor",
+    "category": 10,
+    "brand": 12,
+    "price": 999,
+    "discount": 20,
+    "stock": 10,
+    "rating": 4.9,
+    "description": "Ultra-fast esports monitor with 360Hz refresh rate",
+    "specification": {
+      "screenSize": "27 inch",
+      "resolution": "1440p",
+      "refreshRate": "360Hz",
+      "responseTime": "0.03ms"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=ASUS+Monitor+1",
+      "https://via.placeholder.com/500x500?text=ASUS+Monitor+2"
+    ],
+    "featured": true,
+    "new": true,
+    "bestSeller": false
+  },
+  {
+    "id": 11,
+    "name": "Intel Core i7-13700K",
+    "category": 1,
+    "brand": 1,
+    "price": 419,
+    "discount": 18,
+    "stock": 20,
+    "rating": 4.7,
+    "description": "Mid-high end CPU for gaming and productivity",
+    "specification": {
+      "cores": 16,
+      "threads": 24,
+      "baseClock": "3.4 GHz",
+      "boostClock": "5.4 GHz",
+      "tdp": "253W"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=Intel+i7+1"
+    ],
+    "featured": false,
+    "new": false,
+    "bestSeller": true
+  },
+  {
+    "id": 12,
+    "name": "AMD Radeon RX 7900 XTX",
+    "category": 2,
+    "brand": 2,
+    "price": 799,
+    "discount": 10,
+    "stock": 8,
+    "rating": 4.6,
+    "description": "High-end graphics card for 1440p and 4K gaming",
+    "specification": {
+      "memory": "24GB GDDR6",
+      "shaders": 6144,
+      "boostClock": "2.5 GHz",
+      "tdp": "420W"
+    },
+    "images": [
+      "https://via.placeholder.com/500x500?text=AMD+7900+1"
+    ],
+    "featured": true,
+    "new": true,
+    "bestSeller": true
+  }
+]
