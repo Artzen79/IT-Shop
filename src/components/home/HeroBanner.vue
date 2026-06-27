@@ -1,20 +1,13 @@
 <template>
   <section class="hero-banner">
     <div class="hero-slider">
-      <div
+      <router-link
         v-for="(banner, index) in activeBanners"
         :key="banner.id"
+        :to="banner.link"
         :class="['hero-slide', { active: index === currentSlide }]"
         :style="{ backgroundImage: `url(${banner.image})` }"
-      >
-        <div class="hero-content">
-          <h1 class="hero-title">{{ banner.title }}</h1>
-          <p class="hero-subtitle">{{ banner.subtitle }}</p>
-          <router-link :to="banner.link" class="hero-btn">
-            Shop Now
-          </router-link>
-        </div>
-      </div>
+      />
 
       <!-- Navigation Dots -->
       <div class="hero-dots">
@@ -109,67 +102,16 @@ onUnmounted(() => {
   background-size: cover;
   background-position: center;
   opacity: 0;
-  transition: opacity 1s ease-in-out;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-slide::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(59, 130, 246, 0.3) 100%);
-  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
 }
 
 .hero-slide.active {
   opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
   z-index: 2;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 3;
-  text-align: center;
-  color: white;
-  max-width: 600px;
-  padding: var(--spacing-xl);
-}
-
-.hero-title {
-  font-size: var(--text-4xl);
-  font-weight: var(--font-bold);
-  margin: 0 0 var(--spacing-md) 0;
-  animation: slideInUp 0.8s ease-out;
-}
-
-.hero-subtitle {
-  font-size: var(--text-lg);
-  margin: 0 0 var(--spacing-xl) 0;
-  color: var(--neutral-200);
-  animation: slideInUp 0.8s ease-out 0.2s both;
-}
-
-.hero-btn {
-  display: inline-block;
-  padding: var(--spacing-md) var(--spacing-xl);
-  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-cyan) 100%);
-  color: white;
-  border-radius: var(--radius-lg);
-  text-decoration: none;
-  font-weight: var(--font-bold);
-  transition: all var(--transition-fast);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
-  animation: slideInUp 0.8s ease-out 0.4s both;
-}
-
-.hero-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
 }
 
 /* Navigation */

@@ -12,8 +12,8 @@
           <label>Sort by:</label>
           <select v-model="sortBy" class="sort-select">
             <option value="recent">Most Recent</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
+            <option value="price-asc">ราคา: ต่ำ → สูง</option>
+            <option value="price-desc">ราคา: สูง → ต่ำ</option>
             <option value="rating">Highest Rating</option>
           </select>
         </div>
@@ -62,7 +62,7 @@
                 </span>
                 <span class="rating-value">({{ product.rating }})</span>
               </div>
-              <p class="product-price">${{ product.price }}</p>
+              <p class="product-price">฿{{ product.price.toLocaleString() }}</p>
             </div>
           </router-link>
 

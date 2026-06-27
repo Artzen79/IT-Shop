@@ -4,12 +4,12 @@
     <div class="price-display">
       <div v-if="hasDiscount" class="price-group">
         <span class="label">Original Price</span>
-        <span class="original-price">${{ originalPrice }}</span>
+        <span class="original-price">฿{{ originalPrice }}</span>
       </div>
 
       <div class="price-group current">
         <span class="label">Current Price</span>
-        <span class="current-price">${{ currentPrice }}</span>
+        <span class="current-price">฿{{ currentPrice }}</span>
       </div>
     </div>
 
@@ -18,7 +18,7 @@
       <div class="discount-badge">-{{ discountPercentage }}%</div>
       <div class="savings-info">
         <p class="label">You Save</p>
-        <p class="savings-amount">${{ savingsAmount }}</p>
+        <p class="savings-amount">฿{{ savingsAmount }}</p>
       </div>
     </div>
 
@@ -26,15 +26,15 @@
     <div class="price-breakdown">
       <div class="breakdown-item">
         <span>Base Price</span>
-        <span>${{ basePrice }}</span>
+        <span>฿{{ basePrice }}</span>
       </div>
       <div v-if="hasDiscount" class="breakdown-item discount-row">
         <span>Discount</span>
-        <span>-${{ savingsAmount }}</span>
+        <span>-฿{{ savingsAmount }}</span>
       </div>
       <div class="breakdown-item total">
         <span>Total</span>
-        <span>${{ currentPrice }}</span>
+        <span>฿{{ currentPrice }}</span>
       </div>
     </div>
 
@@ -73,7 +73,7 @@ const props = defineProps({
 })
 
 const originalPrice = computed(() => {
-  return props.product.price.toFixed(2)
+  return Math.round(props.product.price).toLocaleString()
 })
 
 const discountPercentage = computed(() => {
@@ -84,12 +84,12 @@ const hasDiscount = computed(() => discountPercentage.value > 0)
 
 const currentPrice = computed(() => {
   const discounted = props.product.price * (1 - discountPercentage.value / 100)
-  return discounted.toFixed(2)
+  return Math.round(discounted).toLocaleString()
 })
 
 const savingsAmount = computed(() => {
-  const savings = props.product.price - parseFloat(currentPrice.value)
-  return savings.toFixed(2)
+  const savings = props.product.price - Math.round(props.product.price * (1 - discountPercentage.value / 100))
+  return Math.round(savings).toLocaleString()
 })
 
 const basePrice = computed(() => originalPrice.value)

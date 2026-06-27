@@ -40,10 +40,10 @@
 
           <div class="price">
             <span v-if="selectedProduct.discount > 0" class="original">
-              ${{ selectedProduct.price }}
+              ฿{{ selectedProduct.price.toLocaleString() }}
             </span>
             <span class="current">
-              ${{ getDiscountedPrice(selectedProduct) }}
+              ฿{{ getDiscountedPrice(selectedProduct) }}
             </span>
           </div>
 
@@ -100,7 +100,7 @@ const getBrandName = (brandId) => {
 }
 
 const getDiscountedPrice = (product) => {
-  return getProductPrice(product).toFixed(2)
+  return Math.round(getProductPrice(product)).toLocaleString()
 }
 </script>
 

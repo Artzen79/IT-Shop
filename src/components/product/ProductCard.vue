@@ -79,13 +79,13 @@
       <!-- Price -->
       <div class="price-section">
         <span v-if="product.discount > 0" class="original-price">
-          ${{ product.price }}
+          ฿{{ product.price.toLocaleString() }}
         </span>
         <span class="current-price">
-          ${{ discountedPrice }}
+          ฿{{ discountedPrice }}
         </span>
         <span v-if="product.discount > 0" class="savings">
-          Save ${{ savings }}
+          ประหยัด ฿{{ savings }}
         </span>
       </div>
 
@@ -95,7 +95,7 @@
         @click="handleAddToCart"
         :disabled="isOutOfStock"
       >
-        🛒 Add to Cart
+        🛒 หยิบใส่ตะกร้า
       </button>
     </div>
   </div>
@@ -129,11 +129,11 @@ const { addToCart } = useCart()
 
 // Computed Properties
 const discountedPrice = computed(() => {
-  return getProductPrice(props.product).toFixed(2)
+  return Math.round(getProductPrice(props.product)).toLocaleString()
 })
 
 const savings = computed(() => {
-  return getDiscountSavings(props.product).toFixed(2)
+  return Math.round(getDiscountSavings(props.product)).toLocaleString()
 })
 
 const getBrandName = computed(() => {

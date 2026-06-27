@@ -1,33 +1,33 @@
 [
   {
     "id": 1,
-    "title": "New Gaming CPUs",
-    "subtitle": "Latest Intel and AMD processors",
-    "image": "https://placehold.co/1200x400?text=CPU+Banner",
-    "link": "/products?category=1",
+    "title": "โน้ตบุ๊คเกมมิ่ง 2024 ลดสูงสุด 15%",
+    "subtitle": "ROG Strix, MSI Raider, Acer Nitro สเปคจัดเต็ม RTX 40 Series",
+    "image": "https://placehold.co/1200x400/0f172a/3b82f6",
+    "link": "/products?category=11",
     "active": true
   },
   {
     "id": 2,
-    "title": "Ultimate Graphics Cards",
-    "subtitle": "Experience ultimate gaming performance",
-    "image": "https://placehold.co/1200x400?text=GPU+Banner",
-    "link": "/products?category=2",
+    "title": "คอมประกอบ สเปคจัดเต็ม ประกอบฟรี!",
+    "subtitle": "เซ็ตเกมมิ่ง เริ่มต้น ฿12,990 - ฿89,990 ครบชุดพร้อมใช้",
+    "image": "https://placehold.co/1200x400/0f172a/f59e0b",
+    "link": "/products?category=12",
     "active": true
   },
   {
     "id": 3,
-    "title": "Fast SSD Storage",
-    "subtitle": "Lightning-fast data transfer speeds",
-    "image": "https://placehold.co/1200x400?text=Storage+Banner",
-    "link": "/products?category=5",
+    "title": "GPU ลดราคา! RTX 4060 Ti เริ่มต้น ฿16,990",
+    "subtitle": "NVIDIA RTX 40 Series & AMD Radeon RX 7000 Series พร้อมส่ง",
+    "image": "https://placehold.co/1200x400/0f172a/10b981",
+    "link": "/products?category=2",
     "active": true
   },
   {
     "id": 4,
-    "title": "Pro Gaming Peripherals",
-    "subtitle": "Level up your gaming setup",
-    "image": "https://placehold.co/1200x400?text=Peripherals+Banner",
+    "title": "อุปกรณ์เกมมิ่ง ครบทุกแบรนด์",
+    "subtitle": "Logitech G Pro, Corsair K70, หูฟัง เมาส์ คีย์บอร์ด ลดสูงสุด 20%",
+    "image": "https://placehold.co/1200x400/0f172a/a855f7",
     "link": "/products?category=9",
     "active": true
   }
