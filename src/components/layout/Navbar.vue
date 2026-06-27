@@ -52,11 +52,11 @@
 }
 
 .nav-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  width: 100%;
+  padding: 0 var(--spacing-xl);
   display: flex;
   align-items: center;
+  box-sizing: border-box;
 }
 
 .nav-links {

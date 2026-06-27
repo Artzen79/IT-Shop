@@ -51,10 +51,8 @@ const closeMobileMenu = () => {
 
 .layout-main {
   flex: 1;
-  max-width: 1400px;
   width: 100%;
-  margin: 0 auto;
-  padding: var(--spacing-3xl) var(--spacing-lg);
+  padding: var(--spacing-3xl) var(--spacing-xl);
   box-sizing: border-box;
 }
 

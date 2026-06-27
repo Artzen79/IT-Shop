@@ -91,12 +91,12 @@ const handleSubscribe = () => {
 }
 
 .footer-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: var(--spacing-3xl) var(--spacing-lg);
+  width: 100%;
+  padding: var(--spacing-3xl) var(--spacing-xl);
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 2fr;
   gap: var(--spacing-2xl);
+  box-sizing: border-box;
 }
 
 .footer-section h3 {
@@ -225,14 +225,14 @@ const handleSubscribe = () => {
 }
 
 .bottom-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  width: 100%;
+  padding: 0 var(--spacing-xl);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--spacing-md);
+  box-sizing: border-box;
 }
 
 .bottom-links {
