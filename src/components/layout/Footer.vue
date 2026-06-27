@@ -92,7 +92,7 @@ const handleSubscribe = () => {
 
 .footer-container {
   width: 100%;
-  max-width: 1920px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: var(--spacing-3xl) var(--spacing-xl);
   display: grid;
@@ -228,7 +228,7 @@ const handleSubscribe = () => {
 
 .bottom-container {
   width: 100%;
-  max-width: 1920px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--spacing-xl);
   display: flex;
