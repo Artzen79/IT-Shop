@@ -40,14 +40,14 @@
           <h3 class="product-name">{{ product.name }}</h3>
 
           <div class="price-section">
-            <span class="original-price">${{ product.price.toFixed(2) }}</span>
+            <span class="original-price">฿{{ product.price.toLocaleString() }}</span>
             <span class="flash-price">
-              ${{ (product.price * (1 - product.discount / 100)).toFixed(2) }}
+              ฿{{ Math.round(product.price * (1 - product.discount / 100)).toLocaleString() }}
             </span>
           </div>
 
           <div class="savings">
-            Save ${{ (product.price * product.discount / 100).toFixed(2) }}
+            ประหยัด ฿{{ Math.round(product.price * product.discount / 100).toLocaleString() }}
           </div>
 
           <div class="product-stock" :class="{ 'low-stock': product.stock <= 3 }">

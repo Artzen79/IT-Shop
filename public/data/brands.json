@@ -1,62 +1,22 @@
 [
-  {
-    "id": 1,
-    "name": "Intel",
-    "logo": "🔵"
-  },
-  {
-    "id": 2,
-    "name": "AMD",
-    "logo": "🔴"
-  },
-  {
-    "id": 3,
-    "name": "NVIDIA",
-    "logo": "🟢"
-  },
-  {
-    "id": 4,
-    "name": "Kingston",
-    "logo": "💎"
-  },
-  {
-    "id": 5,
-    "name": "Corsair",
-    "logo": "🛡️"
-  },
-  {
-    "id": 6,
-    "name": "Samsung",
-    "logo": "📱"
-  },
-  {
-    "id": 7,
-    "name": "Western Digital",
-    "logo": "💿"
-  },
-  {
-    "id": 8,
-    "name": "Seasonic",
-    "logo": "⚡"
-  },
-  {
-    "id": 9,
-    "name": "Fractal Design",
-    "logo": "🏠"
-  },
-  {
-    "id": 10,
-    "name": "Noctua",
-    "logo": "🌀"
-  },
-  {
-    "id": 11,
-    "name": "Logitech",
-    "logo": "🎯"
-  },
-  {
-    "id": 12,
-    "name": "ASUS",
-    "logo": "🖥️"
-  }
+  { "id": 1, "name": "Intel", "logo": "🔵" },
+  { "id": 2, "name": "AMD", "logo": "🔴" },
+  { "id": 3, "name": "NVIDIA", "logo": "🟢" },
+  { "id": 4, "name": "Kingston", "logo": "💎" },
+  { "id": 5, "name": "Corsair", "logo": "🛡️" },
+  { "id": 6, "name": "Samsung", "logo": "📱" },
+  { "id": 7, "name": "Western Digital", "logo": "💿" },
+  { "id": 8, "name": "Seasonic", "logo": "⚡" },
+  { "id": 9, "name": "Fractal Design", "logo": "🏠" },
+  { "id": 10, "name": "Noctua", "logo": "🌀" },
+  { "id": 11, "name": "Logitech", "logo": "🎯" },
+  { "id": 12, "name": "ASUS", "logo": "🖥️" },
+  { "id": 13, "name": "Lenovo", "logo": "🔷" },
+  { "id": 14, "name": "Acer", "logo": "🟩" },
+  { "id": 15, "name": "HP", "logo": "🔹" },
+  { "id": 16, "name": "Dell", "logo": "🔲" },
+  { "id": 17, "name": "MSI", "logo": "🐉" },
+  { "id": 18, "name": "Apple", "logo": "🍎" },
+  { "id": 19, "name": "TP-Link", "logo": "🌐" },
+  { "id": 20, "name": "Epson", "logo": "🖨️" }
 ]

@@ -39,15 +39,15 @@
 
             <div class="price-display">
               <span class="current-price">
-                ${{ (product.price * (1 - product.discount / 100)).toFixed(2) }}
+                ฿{{ Math.round(product.price * (1 - product.discount / 100)).toLocaleString() }}
               </span>
               <span v-if="product.discount > 0" class="original-price">
-                ${{ product.price.toFixed(2) }}
+                ฿{{ product.price.toLocaleString() }}
               </span>
             </div>
 
             <button class="add-to-cart-btn" @click.prevent="console.log('Add to cart')">
-              Add to Cart
+              หยิบใส่ตะกร้า
             </button>
           </div>
         </router-link>

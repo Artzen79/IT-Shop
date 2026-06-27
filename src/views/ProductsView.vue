@@ -65,18 +65,18 @@
               v-model.number="priceRange.min"
               type="range"
               min="0"
-              max="1000"
+              max="100000"
               class="price-slider"
             />
             <input 
               v-model.number="priceRange.max"
               type="range"
               min="0"
-              max="1000"
+              max="100000"
               class="price-slider"
             />
             <div class="price-display">
-              ${{ priceRange.min }} - ${{ priceRange.max }}
+              ฿{{ priceRange.min.toLocaleString() }} - ฿{{ priceRange.max.toLocaleString() }}
             </div>
           </div>
 
@@ -86,8 +86,8 @@
             <select v-model="sortBy" class="sort-select">
               <option value="newest">Newest</option>
               <option value="popular">Most Popular</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
+              <option value="price-asc">ราคา: ต่ำ → สูง</option>
+              <option value="price-desc">ราคา: สูง → ต่ำ</option>
               <option value="rating">Highest Rating</option>
             </select>
           </div>
@@ -172,7 +172,7 @@ const sortBy = ref('newest')
 const currentPage = ref(1)
 const itemsPerPage = 12
 
-const priceRange = ref({ min: 0, max: 1000 })
+const priceRange = ref({ min: 0, max: 100000 })
 
 const categories = computed(() => productStore.categories)
 const brands = computed(() => productStore.brands)
@@ -248,7 +248,7 @@ const resetFilters = () => {
   searchQuery.value = ''
   selectedCategories.value = []
   selectedBrands.value = []
-  priceRange.value = { min: 0, max: 1000 }
+  priceRange.value = { min: 0, max: 100000 }
   sortBy.value = 'newest'
   currentPage.value = 1
 }

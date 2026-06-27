@@ -1,42 +1,52 @@
 [
   {
     "id": 1,
-    "title": "Flash Sale",
-    "description": "Up to 50% off on selected items",
-    "discount": 50,
+    "title": "Flash Sale โน้ตบุ๊ค",
+    "description": "ลดสูงสุด 18% โน้ตบุ๊คทุกรุ่น ทั้งเกมมิ่งและทำงาน",
+    "discount": 18,
     "startDate": "2024-06-28",
-    "endDate": "2024-06-30",
+    "endDate": "2024-07-15",
     "active": true,
-    "productIds": [1, 3, 5, 10]
+    "productIds": [31, 33, 35, 37, 38]
   },
   {
     "id": 2,
-    "title": "Summer Promotion",
-    "description": "Get 20% off on all memory and storage products",
-    "discount": 20,
+    "title": "โปรคอมประกอบ ลดยกเซ็ต",
+    "description": "ซื้อคอมประกอบครบเซ็ต ลดเพิ่มอีก 10%",
+    "discount": 10,
     "startDate": "2024-06-15",
-    "endDate": "2024-07-15",
+    "endDate": "2024-07-31",
     "active": true,
-    "productIds": [4, 5]
+    "productIds": [39, 40, 41, 42]
   },
   {
     "id": 3,
-    "title": "New Arrival Discount",
-    "description": "15% off on newly arrived products",
+    "title": "GPU Summer Sale",
+    "description": "การ์ดจอ NVIDIA & AMD ลดราคาต้อนรับกลางปี สูงสุด 15%",
     "discount": 15,
     "startDate": "2024-06-01",
-    "endDate": "2024-07-01",
+    "endDate": "2024-07-15",
     "active": true,
-    "productIds": [2, 4, 7, 9, 12]
+    "productIds": [6, 7, 8, 9]
   },
   {
     "id": 4,
-    "title": "Bundle Deal",
-    "description": "Buy any CPU and get 10% off motherboards",
-    "discount": 10,
+    "title": "อุปกรณ์เสริม ลดกระหน่ำ",
+    "description": "เมาส์ คีย์บอร์ด หูฟัง อุปกรณ์เสริม ลดสูงสุด 20%",
+    "discount": 20,
     "startDate": "2024-06-20",
     "endDate": "2024-07-20",
     "active": true,
-    "productIds": [1, 2, 11]
+    "productIds": [23, 25, 26, 50, 52]
+  },
+  {
+    "id": 5,
+    "title": "Back to School 2024",
+    "description": "โน้ตบุ๊คทำงาน + อุปกรณ์เสริม ลดพิเศษสำหรับนักเรียนนักศึกษา",
+    "discount": 12,
+    "startDate": "2024-07-01",
+    "endDate": "2024-08-31",
+    "active": true,
+    "productIds": [34, 35, 38, 46, 50, 51]
   }
 ]

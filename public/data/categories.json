@@ -1,52 +1,17 @@
 [
-  {
-    "id": 1,
-    "name": "CPU & Processors",
-    "icon": "💻"
-  },
-  {
-    "id": 2,
-    "name": "Graphics Cards",
-    "icon": "🎮"
-  },
-  {
-    "id": 3,
-    "name": "Motherboards",
-    "icon": "⚙️"
-  },
-  {
-    "id": 4,
-    "name": "Memory (RAM)",
-    "icon": "🧠"
-  },
-  {
-    "id": 5,
-    "name": "Storage",
-    "icon": "💾"
-  },
-  {
-    "id": 6,
-    "name": "Power Supplies",
-    "icon": "⚡"
-  },
-  {
-    "id": 7,
-    "name": "Cases",
-    "icon": "📦"
-  },
-  {
-    "id": 8,
-    "name": "Cooling Systems",
-    "icon": "❄️"
-  },
-  {
-    "id": 9,
-    "name": "Peripherals",
-    "icon": "🖱️"
-  },
-  {
-    "id": 10,
-    "name": "Monitors",
-    "icon": "🖥️"
-  }
+  { "id": 1, "name": "CPU & Processors", "icon": "💻" },
+  { "id": 2, "name": "Graphics Cards", "icon": "🎮" },
+  { "id": 3, "name": "Motherboards", "icon": "⚙️" },
+  { "id": 4, "name": "Memory (RAM)", "icon": "🧠" },
+  { "id": 5, "name": "Storage", "icon": "💾" },
+  { "id": 6, "name": "Power Supplies", "icon": "⚡" },
+  { "id": 7, "name": "Cases", "icon": "📦" },
+  { "id": 8, "name": "Cooling Systems", "icon": "❄️" },
+  { "id": 9, "name": "Peripherals", "icon": "🖱️" },
+  { "id": 10, "name": "Monitors", "icon": "🖥️" },
+  { "id": 11, "name": "Notebooks & Laptops", "icon": "💻" },
+  { "id": 12, "name": "Pre-Built & Custom PC", "icon": "🏗️" },
+  { "id": 13, "name": "Networking", "icon": "🌐" },
+  { "id": 14, "name": "Printers & Scanners", "icon": "🖨️" },
+  { "id": 15, "name": "Accessories", "icon": "🔌" }
 ]

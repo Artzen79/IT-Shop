@@ -10,9 +10,9 @@
       <router-link :to="`/products/${item.id}`" class="item-link">
         <h4 class="item-name">{{ item.name }}</h4>
       </router-link>
-      <p class="item-price">${{ item.price }}</p>
+      <p class="item-price">฿{{ item.price.toLocaleString() }}</p>
       <p v-if="item.discount > 0" class="item-discount">
-        Save ${{ savings }} ({{ item.discount }}% off)
+        ประหยัด ฿{{ savings }} (ลด {{ item.discount }}%)
       </p>
     </div>
 
@@ -28,7 +28,7 @@
     <!-- Item Total -->
     <div class="item-total">
       <p class="total-label">Total</p>
-      <p class="total-price">${{ itemTotal }}</p>
+      <p class="total-price">฿{{ itemTotal }}</p>
     </div>
 
     <!-- Remove Button -->
@@ -67,12 +67,12 @@ const { removeFromCart, updateQuantity } = useCart()
 
 const savings = computed(() => {
   const discountAmount = props.item.price * (props.item.discount / 100)
-  return discountAmount.toFixed(2)
+  return Math.round(discountAmount).toLocaleString()
 })
 
 const itemTotal = computed(() => {
   const currentPrice = props.item.price * (1 - (props.item.discount || 0) / 100)
-  return (currentPrice * props.item.quantity).toFixed(2)
+  return Math.round(currentPrice * props.item.quantity).toLocaleString()
 })
 
 const handleQuantityChange = (newQuantity) => {
