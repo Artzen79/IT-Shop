@@ -45,8 +45,6 @@ const props = defineProps({
   },
 })
 
-defineEmits(['update:modelValue', 'search'])
-
 const emit = defineEmits(['update:modelValue', 'search'])
 
 const selectSuggestion = (suggestion) => {
