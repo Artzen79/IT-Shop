@@ -3,7 +3,7 @@
     "id": 1,
     "title": "New Gaming CPUs",
     "subtitle": "Latest Intel and AMD processors",
-    "image": "https://via.placeholder.com/1200x400?text=CPU+Banner",
+    "image": "https://placehold.co/1200x400?text=CPU+Banner",
     "link": "/products?category=1",
     "active": true
   },
@@ -11,7 +11,7 @@
     "id": 2,
     "title": "Ultimate Graphics Cards",
     "subtitle": "Experience ultimate gaming performance",
-    "image": "https://via.placeholder.com/1200x400?text=GPU+Banner",
+    "image": "https://placehold.co/1200x400?text=GPU+Banner",
     "link": "/products?category=2",
     "active": true
   },
@@ -19,7 +19,7 @@
     "id": 3,
     "title": "Fast SSD Storage",
     "subtitle": "Lightning-fast data transfer speeds",
-    "image": "https://via.placeholder.com/1200x400?text=Storage+Banner",
+    "image": "https://placehold.co/1200x400?text=Storage+Banner",
     "link": "/products?category=5",
     "active": true
   },
@@ -27,7 +27,7 @@
     "id": 4,
     "title": "Pro Gaming Peripherals",
     "subtitle": "Level up your gaming setup",
-    "image": "https://via.placeholder.com/1200x400?text=Peripherals+Banner",
+    "image": "https://placehold.co/1200x400?text=Peripherals+Banner",
     "link": "/products?category=9",
     "active": true
   }
