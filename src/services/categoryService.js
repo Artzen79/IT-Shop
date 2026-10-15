@@ -1,11 +1,13 @@
 /**
  * Category Service
  * Handles all category-related data operations
+ * Connected to Express.js API with PostgreSQL backend
  */
+
+import api from './api'
 
 class CategoryService {
   constructor() {
-    this.baseUrl = '/data'
     this.cache = null
   }
 
@@ -18,9 +20,7 @@ class CategoryService {
     }
 
     try {
-      const response = await fetch(`${this.baseUrl}/categories.json`)
-      if (!response.ok) throw new Error('Failed to fetch categories')
-      const data = await response.json()
+      const data = await api.get('/categories')
       this.cache = data
       return data
     } catch (error) {
@@ -33,8 +33,15 @@ class CategoryService {
    * Fetch category by ID
    */
   async getCategoryById(id) {
-    const categories = await this.getAllCategories()
-    return categories.find(c => c.id === id)
+    try {
+      return await api.get(`/categories/${id}`)
+    } catch (error) {
+      // Fallback to cache if API fails
+      if (this.cache) {
+        return this.cache.find(c => c.id === id)
+      }
+      throw error
+    }
   }
 
   /**

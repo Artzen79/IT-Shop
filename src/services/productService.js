@@ -1,28 +1,30 @@
 /**
  * Product Service
  * Handles all product-related data operations
- * Can be extended to connect to real API in the future
+ * Connected to Express.js API with PostgreSQL backend
  */
+
+import api from './api'
 
 class ProductService {
   constructor() {
-    this.baseUrl = '/data'
     this.cache = new Map()
   }
 
   /**
-   * Fetch all products
+   * Fetch all products with optional filters
    */
-  async getAllProducts() {
-    if (this.cache.has('products')) {
+  async getAllProducts(params = {}) {
+    const cacheKey = 'products_' + JSON.stringify(params)
+    if (Object.keys(params).length === 0 && this.cache.has('products')) {
       return this.cache.get('products')
     }
 
     try {
-      const response = await fetch(`${this.baseUrl}/products.json`)
-      if (!response.ok) throw new Error('Failed to fetch products')
-      const data = await response.json()
-      this.cache.set('products', data)
+      const data = await api.get('/products', params)
+      if (Object.keys(params).length === 0) {
+        this.cache.set('products', data)
+      }
       return data
     } catch (error) {
       console.error('ProductService: Error fetching products', error)
@@ -34,107 +36,78 @@ class ProductService {
    * Fetch single product by ID
    */
   async getProductById(id) {
-    const products = await this.getAllProducts()
-    return products.find(p => p.id === id)
+    try {
+      const product = await api.get(`/products/${id}`)
+      return product
+    } catch (error) {
+      console.error('ProductService: Error fetching product', error)
+      throw error
+    }
   }
 
   /**
    * Fetch products by category
    */
   async getProductsByCategory(categoryId) {
-    const products = await this.getAllProducts()
-    return products.filter(p => p.category === categoryId)
+    return this.getAllProducts({ category: categoryId })
   }
 
   /**
    * Fetch products by brand
    */
   async getProductsByBrand(brandId) {
-    const products = await this.getAllProducts()
-    return products.filter(p => p.brand === brandId)
+    return this.getAllProducts({ brand: brandId })
   }
 
   /**
    * Fetch featured products
    */
   async getFeaturedProducts(limit = 8) {
-    const products = await this.getAllProducts()
-    return products.filter(p => p.featured).slice(0, limit)
+    return this.getAllProducts({ featured: true, perPage: limit })
   }
 
   /**
    * Fetch new products
    */
   async getNewProducts(limit = 8) {
-    const products = await this.getAllProducts()
-    return products.filter(p => p.new).slice(0, limit)
+    return this.getAllProducts({ new: true, perPage: limit })
   }
 
   /**
    * Fetch best seller products
    */
   async getBestSellerProducts(limit = 8) {
-    const products = await this.getAllProducts()
-    return products.filter(p => p.bestSeller).slice(0, limit)
+    return this.getAllProducts({ bestSeller: true, perPage: limit })
   }
 
   /**
    * Search products
    */
   async searchProducts(query) {
-    const products = await this.getAllProducts()
-    const lowerQuery = query.toLowerCase()
-    return products.filter(p =>
-      p.name.toLowerCase().includes(lowerQuery) ||
-      p.description.toLowerCase().includes(lowerQuery)
-    )
+    return this.getAllProducts({ search: query })
   }
 
   /**
    * Filter and sort products
    */
   async filterProducts(options = {}) {
-    let products = await this.getAllProducts()
+    const params = {}
 
-    // Filter by category
-    if (options.categoryId) {
-      products = products.filter(p => p.category === options.categoryId)
-    }
+    if (options.categoryId) params.category = options.categoryId
+    if (options.brandId) params.brand = options.brandId
+    if (options.minPrice !== undefined) params.minPrice = options.minPrice
+    if (options.maxPrice !== undefined) params.maxPrice = options.maxPrice
+    if (options.minRating) params.minRating = options.minRating
+    if (options.sortBy) params.sortBy = options.sortBy
+    if (options.page) params.page = options.page
+    if (options.perPage) params.perPage = options.perPage
+    if (options.search) params.search = options.search
 
-    // Filter by brand
-    if (options.brandId) {
-      products = products.filter(p => p.brand === options.brandId)
-    }
-
-    // Filter by price range
-    if (options.minPrice !== undefined && options.maxPrice !== undefined) {
-      products = products.filter(p => {
-        const price = p.price * (1 - p.discount / 100)
-        return price >= options.minPrice && price <= options.maxPrice
-      })
-    }
-
-    // Filter by rating
-    if (options.minRating) {
-      products = products.filter(p => p.rating >= options.minRating)
-    }
-
-    // Sort
-    if (options.sortBy) {
-      products = this.sortProducts(products, options.sortBy)
-    }
-
-    // Pagination
-    if (options.page && options.perPage) {
-      const start = (options.page - 1) * options.perPage
-      products = products.slice(start, start + options.perPage)
-    }
-
-    return products
+    return this.getAllProducts(params)
   }
 
   /**
-   * Sort products
+   * Sort products (client-side fallback)
    */
   sortProducts(products, sortBy) {
     const sorted = [...products]
@@ -175,10 +148,49 @@ class ProductService {
     const product = await this.getProductById(productId)
     if (!product) return []
 
-    const products = await this.getAllProducts()
-    return products.filter(p =>
-      p.id !== productId && p.category === product.category
-    ).slice(0, limit)
+    const products = await this.getAllProducts({ category: product.category })
+    return products.filter(p => p.id !== productId).slice(0, limit)
+  }
+
+  /**
+   * Create a new product
+   */
+  async createProduct(productData) {
+    try {
+      const result = await api.post('/products', productData)
+      this.clearCache()
+      return result
+    } catch (error) {
+      console.error('ProductService: Error creating product', error)
+      throw error
+    }
+  }
+
+  /**
+   * Update a product
+   */
+  async updateProduct(id, productData) {
+    try {
+      const result = await api.put(`/products/${id}`, productData)
+      this.clearCache()
+      return result
+    } catch (error) {
+      console.error('ProductService: Error updating product', error)
+      throw error
+    }
+  }
+
+  /**
+   * Delete a product
+   */
+  async deleteProduct(id) {
+    try {
+      await api.delete(`/products/${id}`)
+      this.clearCache()
+    } catch (error) {
+      console.error('ProductService: Error deleting product', error)
+      throw error
+    }
   }
 
   /**

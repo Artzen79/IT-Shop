@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import api from '../services/api'
 
 export const useProductStore = defineStore('product', () => {
   // State
@@ -92,14 +93,12 @@ export const useProductStore = defineStore('product', () => {
     products.value.filter(p => p.bestSeller).slice(0, 8)
   )
 
-  // Methods
+  // Methods - Now using Express API with PostgreSQL
   const fetchProducts = async () => {
     loading.value = true
     error.value = null
     try {
-      const response = await fetch('/data/products.json')
-      if (!response.ok) throw new Error('Failed to fetch products')
-      products.value = await response.json()
+      products.value = await api.get('/products')
     } catch (err) {
       error.value = err.message
       console.error('Error fetching products:', err)
@@ -110,9 +109,7 @@ export const useProductStore = defineStore('product', () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('/data/categories.json')
-      if (!response.ok) throw new Error('Failed to fetch categories')
-      categories.value = await response.json()
+      categories.value = await api.get('/categories')
     } catch (err) {
       console.error('Error fetching categories:', err)
     }
@@ -120,9 +117,7 @@ export const useProductStore = defineStore('product', () => {
 
   const fetchBrands = async () => {
     try {
-      const response = await fetch('/data/brands.json')
-      if (!response.ok) throw new Error('Failed to fetch brands')
-      brands.value = await response.json()
+      brands.value = await api.get('/brands')
     } catch (err) {
       console.error('Error fetching brands:', err)
     }
@@ -130,9 +125,7 @@ export const useProductStore = defineStore('product', () => {
 
   const fetchBanners = async () => {
     try {
-      const response = await fetch('/data/banners.json')
-      if (!response.ok) throw new Error('Failed to fetch banners')
-      banners.value = await response.json()
+      banners.value = await api.get('/banners')
     } catch (err) {
       console.error('Error fetching banners:', err)
     }
@@ -140,9 +133,7 @@ export const useProductStore = defineStore('product', () => {
 
   const fetchPromotions = async () => {
     try {
-      const response = await fetch('/data/promotions.json')
-      if (!response.ok) throw new Error('Failed to fetch promotions')
-      promotions.value = await response.json()
+      promotions.value = await api.get('/promotions')
     } catch (err) {
       console.error('Error fetching promotions:', err)
     }

@@ -1,11 +1,13 @@
 /**
  * Brand Service
  * Handles all brand-related data operations
+ * Connected to Express.js API with PostgreSQL backend
  */
+
+import api from './api'
 
 class BrandService {
   constructor() {
-    this.baseUrl = '/data'
     this.cache = null
   }
 
@@ -18,9 +20,7 @@ class BrandService {
     }
 
     try {
-      const response = await fetch(`${this.baseUrl}/brands.json`)
-      if (!response.ok) throw new Error('Failed to fetch brands')
-      const data = await response.json()
+      const data = await api.get('/brands')
       this.cache = data
       return data
     } catch (error) {
@@ -33,8 +33,15 @@ class BrandService {
    * Fetch brand by ID
    */
   async getBrandById(id) {
-    const brands = await this.getAllBrands()
-    return brands.find(b => b.id === id)
+    try {
+      return await api.get(`/brands/${id}`)
+    } catch (error) {
+      // Fallback to cache if API fails
+      if (this.cache) {
+        return this.cache.find(b => b.id === id)
+      }
+      throw error
+    }
   }
 
   /**
